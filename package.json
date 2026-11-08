@@ -1,7 +1,7 @@
 {
   "name": "dsh-keyboard-shortcuts",
-  "version": "2.4.1",
-  "description": "Keyboard shortcut settings for the DeepSeek Harness Web commands the host does not ship: plan mode toggling, the /model picker, workspace selection, task stepping, and the @-mention of the active file.",
+  "version": "2.4.2",
+  "description": "Keyboard shortcut settings for the DeepSeek Harness Web commands the host does not ship: plan mode toggling, the /model picker, workspace selection, and task stepping.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

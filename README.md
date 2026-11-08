@@ -28,13 +28,8 @@ Then restart DSH Web (or refresh after the profile reloads).
 | 对话与会话 | Select conversation model | Ctrl + M |
 | 对话与会话 | Previous / next task | ⌘/Ctrl + [ / ] |
 | 工作区 | Select workspace | Ctrl + J |
-| 工作区 | Mention file in chat | ⌥⌘ + I / Alt+Ctrl + I |
-| 文件导航 | Search files (Search Everywhere) | ⌘/Ctrl + O |
-| 文件导航 | Search file contents (Find in Files) | ⌘/Ctrl + Shift + F |
-| 文件导航 | Close current file tab | ⌘/Ctrl + W |
 
-**代码编辑器**、**Git** 与 **数据库** 分组也在这里，但它们由 `dsh-idea` /
-`dsh-git-manager` / `dsh-database` 在运行时贡献，只有装了对应插件才会出现。
+文件、编辑器、Git、数据库和「@ 当前文件」的快捷键由 `dsh-idea` / `dsh-database` 自己保存和改键，不在这里。
 
 宿主已覆盖的能力（如需改键请用宿主的「设置 → 快捷键」）：
 打开设置 `Mod+,`、新建对话 `Mod+N`、会话/工作区搜索 `Mod+Alt+K`、
@@ -46,49 +41,8 @@ Click a keybinding in Settings to re-record it. The trash icon unbinds a command
 
 Bindings are stored in `localStorage` under `dsh.keyboard-shortcuts.keys`.
 
-## Contributing commands from another plugin
-
-This plugin owns the catalog, the persistence and the settings page. A plugin
-whose shortcuts are inherently **contextual** — they only mean something while
-its own panel is open — contributes its commands at runtime and keeps matching
-the key inside its own handler, so nothing fires while that panel is closed:
-
-```js
-const api = window.__dshKeyboardShortcuts;
-const dispose = api.register({
-  owner: "my-plugin",
-  commands: [{
-    id: "myplugin.doThing",
-    group: "panels",              // a known group, or a new one
-    order: 40,                    // rank inside the group
-    labels: { zh: "做点事", en: "Do the thing" },
-    default: { meta: true, code: "KeyJ" }   // per-platform defaults are the caller's
-  }]
-});
-
-// In your own keydown handler, first refusal on your own key:
-if (api.match("myplugin.doThing", event)) { event.preventDefault(); doThing(); }
-```
-
-`register` returns a disposer; call it when your plugin unloads. The catalog may
-mount after your plugin: read the binding lazily (not once at load), fall back to
-the same default while `window.__dshKeyboardShortcuts` is absent, and register
-again on the `dsh-keyboard-shortcuts-ready` window event — it fires on every
-(re)install, including a live reload of this plugin.
-
-`api.has(id)` tells you whether the catalog actually knows a command; an unknown
-id (e.g. right after a reload, before your re-registration lands) should fall
-back to your local default rather than silently stop answering.
-
-The bridge also publishes the shared `window.__dshRightWorkspace` files/database/git
-mode bus that `dsh-files-navigator`, `dsh-database` and `dsh-git-manager` all
-consume; each of them carries its own fallback, so the bus keeps working with or
-without this plugin.
-
 ## Notes
 
-- The **文件导航** rows come from `dsh-files-navigator`. It keeps matching its own keys while its surface is open, so those rows disappear from the table when that plugin is not installed.
-- **Mention file in chat** asks the `dsh-files-navigator` plugin to insert the file currently shown in the right sidebar (with `:line` / `:start-end` when lines are selected) into the conversation composer as an `@` reference. It needs that plugin installed; without it the command reports **没有可引用的文件**.
 - Previous / next task steps through the **visible sessions of the current workspace**, in the same order the sidebar lists them, when the sidebar is grouped by workspace. Other workspaces, archived rows, blank New Session rows, and subagent children are skipped. From a subagent view, the step is among the parent workspace's listed sessions. When the sidebar is **单列表**, the step follows that one list instead: every visible session across workspaces, pinned rows first, in the list's recency or manual order. Archived, blank, and subagent rows are still skipped.
 - **Toggle plan mode** runs the host `/plan` or `/plan off` command for the current session — see
   [Plan mode](#plan-mode) below.
