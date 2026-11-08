@@ -1,0 +1,6 @@
+# dsh-keyboard-shortcuts bundle patch: mounts the keyboard-shortcuts
+# web client into any DSH profile that lists this package in
+# `dsh.profile.bundles` (or installs it via `dsh plugin add`).
+- insert:
+    - id: keyboard-shortcuts
+      name: 'dsh-keyboard-shortcuts'
