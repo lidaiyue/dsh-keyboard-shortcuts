@@ -1,8 +1,6 @@
 # dsh-keyboard-shortcuts
 
-Keyboard shortcut settings for DeepSeek Harness Web.
-
-给 DeepSeek Harness Web 补齐宿主**没有**提供的应用快捷键，并在 **设置 → 快捷键** 中改键。
+给 DeepSeek Harness Web 补上宿主快捷键页接不住的命令，并在 **设置 → 快捷键** 中改键。
 
 ## Install
 
@@ -12,90 +10,27 @@ dsh plugin --profile web add /absolute/path/to/dsh-keyboard-shortcuts
 
 Then restart DSH Web (or refresh after the profile reloads).
 
-## 与宿主内置快捷键的分工
-
-自 `0.1.7-rc.2` 起，DSH 自带 `@deepseek-ai/dsh-client-shortcuts` +
-`@deepseek-ai/dsh-client-ui-shortcuts`，已经提供了打开设置、新建对话、搜索、
-添加工作区、在本地打开、左右侧栏、文件区、终端等应用级快捷键，并自带
-「设置 → 快捷键」编辑页（`Mod + /` 打开速查）。
-
-因此本插件**不再重复实现**这些命令 —— 两份同名快捷键只会互相遮蔽，且会让
-宿主的编辑页显示不出这些命令的真实键位。这里只保留宿主没有的命令：
+## Commands
 
 | Group | Command | Default |
 | --- | --- | --- |
-| 对话与会话 | Toggle plan mode | Shift + Tab |
-| 对话与会话 | Select conversation model | Ctrl + M |
 | 对话与会话 | Previous / next task | ⌘/Ctrl + [ / ] |
-| 工作区 | Select workspace | Ctrl + J |
-
-文件、编辑器、Git、数据库和「@ 当前文件」的快捷键由 `dsh-idea` / `dsh-database` 自己保存和改键，不在这里。
-
-宿主已覆盖的能力（如需改键请用宿主的「设置 → 快捷键」）：
-打开设置 `Mod+,`、新建对话 `Mod+N`、会话/工作区搜索 `Mod+Alt+K`、
-添加工作区 `Mod+Alt+O`、在本地打开 `Mod+Shift+O`、切换左侧栏 `Mod+B`、
-切换右侧产物面板 `Mod+Shift+B`、显示文件管理区 `Mod+Alt+P`、
-新建终端 `Ctrl+`` `、停止生成 `Esc Esc`。
+| 对话与会话 | Jump to sidebar session 1–6 | ⌥⌘ / Ctrl+Alt + 1…6 |
 
 Click a keybinding in Settings to re-record it. The trash icon unbinds a command. **Reset all to defaults** restores the table.
 
-Bindings are stored in `localStorage` under `dsh.keyboard-shortcuts.keys`.
+Bindings are stored in `localStorage` under `dsh.keyboard-shortcuts.keys`. 已删除的命令（计划模式、选择模型、切换模型、选择工作区）不再响应；它们的旧键位留在这份记录里，直到下一次改键或恢复默认才被写掉，避免冲掉 `dsh-idea` / `dsh-database` 尚未拷走的旧绑定。
+
+## 为什么不登记进宿主快捷键页
+
+宿主的 `@deepseek-ai/dsh-client-shortcuts` 可以登记插件命令，但 Web 不接受现在这组默认键。`⌘+[` / `Ctrl+[` 只有一个 primary 修饰键，`bindingIssue` 会判成 `unsupported-browser`，`register()` 直接拒绝这种 default。官方设置页里也改不回这对键。
+
+另外，任务切换的顺序不在宿主里：按侧栏当前列表走，分组时留在当前工作区，单列表时跨工作区，跳过归档、空白 New Session 和子代理。删掉这个插件等于删掉这个动作，没有官方命令可以映射过去。
 
 ## Notes
 
 - Previous / next task steps through the **visible sessions of the current workspace**, in the same order the sidebar lists them, when the sidebar is grouped by workspace. Other workspaces, archived rows, blank New Session rows, and subagent children are skipped. From a subagent view, the step is among the parent workspace's listed sessions. When the sidebar is **单列表**, the step follows that one list instead: every visible session across workspaces, pinned rows first, in the list's recency or manual order. Archived, blank, and subagent rows are still skipped.
-- **Toggle plan mode** runs the host `/plan` or `/plan off` command for the current session — see
-  [Plan mode](#plan-mode) below.
-- **Select conversation model** opens the composer's `/model` picker for the current session — see
-  [Model selection](#model-selection) below.
-- **Select workspace** opens a workspace picker on the same composer popup — see
-  [Workspace selection](#workspace-selection) below.
-- Some browser chords (⌘N, ⌘,) may still be claimed by Chrome / Safari; rebind those if they never reach the page.
-
-## Plan mode
-
-**Shift + Tab** (rebindable like every other row) toggles plan mode for the current
-session. The first press executes the host `/plan` command; the next press executes
-`/plan off`. That is the same pair as typing those commands, and the same state the
-composer **计划** chip shows. A switch during a running turn is queued by the host
-and applies on the next step.
-
-Shift+Tab is also the browser's focus-move chord, so the default binding is claimed
-only where it owns the key. A rebound chord is not limited this way.
-
-| Placement | Behaviour |
-| --- | --- |
-| Conversation composer | Toggles plan mode while you type |
-| Anywhere focus is not a text field | Toggles plan mode |
-| A list editor (`<li>`) | Left alone — outdent/indent |
-| A menu, listbox, or dialog | Left alone — its own focus movement |
-| A plain text input | Left alone — native focus move |
-
-The Settings page is a dialog, so the chord being recorded cannot fire while it is open.
-
-## Model selection
-
-**Ctrl + M** (rebindable like every other row; Control on both macOS and Windows —
-⌘M is the system minimize chord and would not reach the page) opens the same popup
-typing `/model` in the composer opens. The list is the host's own `/model`
-contribution: picking a row writes the current session's model through that
-command, so the composer seat updates with it. Like any model selection it applies
-from the **next request**.
-
-The shortcut does not insert `/model` into the draft, and a successful pick does not
-clear the draft. Pressing the chord again while that picker is open closes it. A
-subagent conversation, which the host refuses to retarget, reports **当前会话不能选择模型**.
-
-## Workspace selection
-
-**Ctrl + J** (rebindable like every other row; Control on both macOS and Windows)
-opens a workspace picker in the same composer popup `/model` uses. The rows are the
-host workspace list: the current session's workspace is the highlighted row, and
-the directory path is the row detail. Picking a row calls `uiWorkspace.openWorkspace`,
-the same navigation as the hero workspace chip, so the host opens that workspace's
-blank session. It applies immediately, not on the next request.
-
-The shortcut does not insert a slash command into the draft, and a successful pick
-does not clear the draft. Pressing the chord again while that picker is open closes
-it. Chrome binds Ctrl+J to Downloads and may swallow the chord before the page sees
-it; rebind the row if it never fires.
+- Jump to sidebar session opens the **Nth row the sidebar currently renders**, in visual order, so grouped modes count only expanded groups and shown rows (collapsed overflow does not shift the numbering), and 单列表 counts the one flat list with pins leading. Blank New Session rows and archived rows never occupy a number. The digit row only — numpad keys are not matched. While a sidebar search is open, its result rows carry no row keys, so the jump reports none. Windows maps ⌥⌘ to **Ctrl+Alt**.
+- With the sidebar **collapsed** (the icon rail draws no rows), the jump no longer refuses: it numbers the rows the browser would draw once expanded — the same grouping, order, archived filter, and group expansion persisted in `dsh.workspace.view.v5` — opens the Nth, and says so in the toast. Faded content during the collapse animation keeps counting as rendered rows.
+- Only six digit rows exist (1–6). Older releases shipped 7–9; those commands are gone, so a ⌥⌘7–9 chord left in `localStorage` no longer resolves to anything.
+- Some browser chords may still be claimed by Chrome / Safari; rebind the row if it never reaches the page.
