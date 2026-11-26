@@ -11,6 +11,8 @@
 - 数字跳转打开侧栏当前第 N 行，侧栏折叠时按展开后的行号计算，并在 toast 里说明。
 - 点键位重新录制，垃圾桶解绑，**全部恢复默认**重置整张表。绑定存在本机 `localStorage` 的 `dsh.keyboard-shortcuts.keys`。
 
+![A DSH Web session](screenshots/keyboard-shortcuts.png)
+
 ## 安装
 
 ```sh
