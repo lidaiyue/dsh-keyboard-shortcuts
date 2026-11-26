@@ -35,6 +35,14 @@
   },
   "license": "MIT",
   "author": "lidaiyue",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lidaiyue/dsh-keyboard-shortcuts.git"
+  },
+  "homepage": "https://github.com/lidaiyue/dsh-keyboard-shortcuts#readme",
+  "bugs": {
+    "url": "https://github.com/lidaiyue/dsh-keyboard-shortcuts/issues"
+  },
   "peerDependencies": {
     "react": "^18.2.0"
   },
