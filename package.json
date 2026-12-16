@@ -1,7 +1,7 @@
 {
   "name": "dsh-keyboard-shortcuts",
-  "version": "2.8.0",
-  "description": "Task switching and ⌥⌘number sidebar jumps for DeepSeek Harness Web. Task chords stay here because the host shortcut page rejects ⌘/Ctrl+[ and ].",
+  "version": "2.10.0",
+  "description": "Task switching, sidebar jumps, Shift+Tab reasoning-effort cycling, and a runtime unlock that lets the host shortcut page accept single-modifier Web chords.",
   "type": "module",
   "engines": {
     "node": ">=22.19.0"
@@ -47,7 +47,7 @@
     "url": "https://github.com/lidaiyue/dsh-keyboard-shortcuts/issues"
   },
   "peerDependencies": {
-    "react": "^18.2.0"
+    "react": "^18.2.0 || ^19.3.1"
   },
   "keywords": [
     "dsh",
