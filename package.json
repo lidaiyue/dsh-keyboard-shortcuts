@@ -1,5 +1,5 @@
 {
-  "name": "dsh-keyboard-shortcuts",
+  "name": "@lidaiyue/dsh-keyboard-shortcuts",
   "version": "2.10.0",
   "description": "Task switching, sidebar jumps, Shift+Tab reasoning-effort cycling, and a runtime unlock that lets the host shortcut page accept single-modifier Web chords.",
   "type": "module",
