@@ -3,4 +3,4 @@
 # `dsh.profile.bundles` (or installs it via `dsh plugin add`).
 - insert:
     - id: keyboard-shortcuts
-      name: 'dsh-keyboard-shortcuts'
+      name: '@lidaiyue/dsh-keyboard-shortcuts'
