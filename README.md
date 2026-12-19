@@ -36,10 +36,14 @@
 ## 安装
 
 ```sh
-dsh plugin --profile web add github:lidaiyue/dsh-keyboard-shortcuts
+# 从 npm 安装
+dsh plugin --profile web add @lidaiyue/dsh-keyboard-shortcuts
+
+# 更新到最新版本
+dsh plugin --profile web add @lidaiyue/dsh-keyboard-shortcuts@latest
 ```
 
-也可以指向本地源码目录：`dsh plugin --profile web add /absolute/path/to/dsh-keyboard-shortcuts`。装完重启 DSH Web。
+装完重启 DSH Web。
 
 ## 为什么任务切换还在插件里
 
