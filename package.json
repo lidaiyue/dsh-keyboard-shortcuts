@@ -1,6 +1,6 @@
 {
   "name": "@lidaiyue/dsh-keyboard-shortcuts",
-  "version": "2.10.1",
+  "version": "2.11.0",
   "description": "Task switching, sidebar jumps, Shift+Tab reasoning-effort cycling, workspace file/content search and current-file mention, and a runtime unlock that lets the host shortcut page accept single-modifier Web chords.",
   "type": "module",
   "engines": {
@@ -18,6 +18,10 @@
     "README.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

@@ -12,6 +12,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # No test suite yet: at least fail on a syntax error in either half.
-      - run: node --check lib/index.js
-      - run: node --check lib/client.js
+      # No test suite yet: at least fail on a syntax error across lib/.
+      - run: find lib -type f -name '*.js' -print0 | xargs -0 -n1 node --check
