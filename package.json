@@ -1,7 +1,7 @@
 {
   "name": "@lidaiyue/dsh-keyboard-shortcuts",
   "version": "2.10.1",
-  "description": "Task switching, sidebar jumps, Shift+Tab reasoning-effort cycling, and a runtime unlock that lets the host shortcut page accept single-modifier Web chords.",
+  "description": "Task switching, sidebar jumps, Shift+Tab reasoning-effort cycling, workspace file/content search and current-file mention, and a runtime unlock that lets the host shortcut page accept single-modifier Web chords.",
   "type": "module",
   "engines": {
     "node": ">=22.19.0"
@@ -13,8 +13,7 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "lib/index.js",
-    "lib/client.js",
+    "lib",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
@@ -32,7 +31,10 @@
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-settings-general",
-        "@deepseek-ai/dsh-client-ui-workspace"
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-sidebar-files"
       ]
     }
   },
