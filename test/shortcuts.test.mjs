@@ -407,3 +407,24 @@ test("index.js route handlers return 400 bad-dir when cwd resolves to a regular 
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("trust.js allows v0.4 workspaceRegistry.environments resources", async () => {
+  const { createWorkspaceGate } = await import("../lib/trust.js");
+  const mainDir = await mkdtemp(join(tmpdir(), "dks-env-main-"));
+  const extraDir = await mkdtemp(join(tmpdir(), "dks-env-extra-"));
+  try {
+    const registry = {
+      list: () => [{ defaultEnvironmentId: "env-1" }],
+      environments: {
+        get: (id) => (id === "env-1" ? { resources: [{ kind: "dir", path: mainDir }, { kind: "dir", path: extraDir }] } : undefined),
+        mainDirectory: (id) => (id === "env-1" ? mainDir : undefined),
+      },
+    };
+    const gate = createWorkspaceGate({ get: (k) => (k === "workspaceRegistry" ? registry : undefined) });
+    assert.equal((await gate.check(mainDir)).ok, true);
+    assert.equal((await gate.check(extraDir)).ok, true);
+  } finally {
+    await rm(mainDir, { recursive: true, force: true });
+    await rm(extraDir, { recursive: true, force: true });
+  }
+});
